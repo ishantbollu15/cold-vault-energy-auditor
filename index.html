@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cold Vault Cold Chain Energy Auditor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=400;700;900&family=Rajdhani:wght=300;400;500;600;700&family=Space+Mono:wght=400;700&family=DM+Sans:ital,wght=0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curR"></div>
+  <canvas id="bgc"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <nav id="main-nav">
+    <div class="nlogo"><span class="nspin">❄</span> COLD VAULT</div>
+    <ul class="nlinks">
+      <li><a onclick="goto('what')">ABOUT</a></li>
+      <li><a onclick="goto('india')">INDIA</a></li>
+      <li><a onclick="goto('process')">PROCESS</a></li>
+      <li><a onclick="goto('quiz')">QUIZ</a></li>
+      <li><a onclick="goto('calc')">CALCULATOR</a></li>
+      <li><a onclick="goto('asset-auditor')">ASSET AUDITOR</a></li>
+      <li><a onclick="goto('impact')">IMPACT</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hgrid"></div>
+    <div class="horb"></div>
+    <div class="hero-rings">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    </div>
+    <div class="htag"><span class="blink"></span>INDIA'S COLD CHAIN ENERGY INTELLIGENCE PLATFORM</div>
+    <h1>
+      <span class="hs">COLD VAULT</span>
+      <span class="hg">COLD CHAIN ENERGY AUDITOR</span>
+      <span class="h3line">POWERED BY DATA · DRIVEN BY SCIENCE</span>
+    </h1>
+    <p>India loses ₹92,000 crore of food every year due to cold chain failures. Energy auditing is the solution — and this platform shows you exactly how to stop the waste.</p>
+    <div class="hbtns">
+      <button class="gb gbp" onclick="goto('calc')">⚡ RUN AUDIT</button>
+      <button class="gb gbs" onclick="goto('asset-auditor')">📊 ASSET AUDITOR</button>
+      <button class="gb gbs" onclick="goto('quiz')">🧠 TAKE QUIZ</button>
+      <button class="gb gbs" onclick="goto('what')">EXPLORE ↓</button>
+    </div>
+  </section>
+
+  <div class="waste-counter">
+    <div class="wc-label">🔴 LIVE — Food value destroyed in India's cold chain since you opened this page</div>
+    <div class="wc-val" id="waste-val">₹0</div>
+    <div class="wc-sub">India loses approx ₹92,000 crore/year = ₹2,91,762 every single second</div>
+  </div>
+
+  <div class="sbar">
+    <div class="si"><span class="sv" data-count="92000">0</span><div class="sl">crore ₹ food lost/year</div></div>
+    <div class="si"><span class="sv" data-count="40">0%</span><div class="sl">perishables wasted in transit</div></div>
+    <div class="si"><span class="sv" data-count="30">0%</span><div class="sl">energy savings possible</div></div>
+    <div class="si"><span class="sv" data-count="8186">0+</span><div class="sl">cold storages in India</div></div>
+    <div class="si"><span class="sv">CO₂↓</span><div class="sl">reduced through auditing</div></div>
+  </div>
+
+  <div class="sbg">
+    <div class="sec" id="what">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>KNOWLEDGE BASE</div>
+        <h2 class="stit">What Is <span>Cold Chain Auditing?</span></h2>
+        <p class="sdesc">A cold chain is the unbroken temperature-controlled journey from farm to consumer. Energy auditing finds every watt wasted along the way and fixes it — saving crores and preventing spoilage.</p>
+      </div>
+      <div class="reveal d1" style="margin-bottom:2.5rem;">
+        <div class="slbl"><div class="sln"></div>THE COLD CHAIN JOURNEY</div>
+        <div class="diagram">
+          <div class="dstep"><div class="dicon">🌾</div><div class="dname">FARM</div><div class="dtemp">+25°C</div></div>
+          <div class="darr">→</div>
+          <div class="dstep"><div class="dicon">🏭</div><div class="dname">PRE-COOLING</div><div class="dtemp">+4°C</div></div>
+          <div class="darr">→</div>
+          <div class="dstep"><div class="dicon">🏗️</div><div class="dname">COLD STORAGE</div><div class="dtemp">0 to -25°C</div></div>
+          <div class="darr">→</div>
+          <div class="dstep"><div class="dicon">🚛</div><div class="dname">TRANSPORT</div><div class="dtemp">-18°C</div></div>
+          <div class="darr">→</div>
+          <div class="dstep"><div class="dicon">🏪</div><div class="dname">RETAIL</div><div class="dtemp">+2 to +8°C</div></div>
+          <div class="darr">→</div>
+          <div class="dstep"><div class="dicon">🏠</div><div class="dname">CONSUMER</div><div class="dtemp">+4°C</div></div>
+        </div>
+        <p style="text-align:center;font-size:0.78rem;color:var(--dim);margin-top:0.5rem;">Each stage must maintain precise temperatures — any break causes spoilage and energy waste</p>
+      </div>
+      <div class="wgrid reveal d2">
+        <div class="wcard"><div class="wico">🏭</div><h3>COLD STORAGE</h3><p>Refrigerated warehouses store goods at precise temperatures 24/7. Poor maintenance or old equipment wastes 30–40% extra energy every single day.</p></div>
+        <div class="wcard"><div class="wico">🚛</div><h3>REFRIGERATED TRANSPORT</h3><p>Reefer trucks maintain temperature in transit. A broken door seal or faulty compressor can double fuel costs. India has over 1 lakh refrigerated vehicles on the road.</p></div>
+        <div class="wcard"><div class="wico">🏪</div><h3>RETAIL REFRIGERATION</h3><p>Open display fridges account for 40% of a supermarket's electricity bill. Modern glass doors and LED lighting cut this by half — saving lakhs annually per store.</p></div>
+        <div class="wcard"><div class="wico">💊</div><h3>PHARMA COLD CHAIN</h3><p>Vaccines require strict 2–8°C storage. One temperature excursion destroys an entire batch. Pharma cold chain auditing is legally mandated in India.</p></div>
+        <div class="wcard"><div class="wico">📡</div><h3>IoT MONITORING</h3><p>Smart sensors, real-time dashboards, and automated alerts let managers catch problems instantly. IoT integration typically saves an additional 10–15% energy.</p></div>
+        <div class="wcard"><div class="wico">🌡️</div><h3>KEY REFRIGERANTS</h3><p>R-22 is being phased out. Modern eco-friendly options: R-290 (propane), R-744 (CO₂), and R-32 — reducing global warming potential by up to 675x vs older types.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec" id="india">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>INDIA CRISIS DATA</div>
+        <h2 class="stit">India's Cold Chain <span>Numbers</span></h2>
+        <p class="sdesc">India is the world's second-largest producer of fruits and vegetables, yet loses nearly 40% of its produce due to cold chain gaps. Every number below is a solvable problem.</p>
+      </div>
+      <div class="india-grid reveal d1">
+        <div class="icard"><span class="ival">₹92,000Cr</span><p>Worth of food wasted annually in India due to inadequate cold chain infrastructure</p></div>
+        <div class="icard"><span class="ival">40%</span><p>Of fruits and vegetables produced in India are lost before reaching the consumer</p></div>
+        <div class="icard"><span class="ival">8,186</span><p>Cold storage facilities in India — but most are outdated and energy inefficient</p></div>
+        <div class="icard"><span class="ival">37 MT</span><p>Cold storage capacity vs 100+ MT actual demand — a massive shortfall</p></div>
+        <div class="icard"><span class="ival">1 Lakh+</span><p>Refrigerated vehicles on Indian roads — most over 10 years old and inefficient</p></div>
+        <div class="icard"><span class="ival">35%</span><p>Of India's cold storage electricity is wasted due to poor maintenance and old equipment</p></div>
+      </div>
+      <div class="reveal d2">
+        <div class="slbl" style="margin-bottom:1rem;"><div class="sln"></div>REAL WORLD CASE STUDIES — VERIFIED RESULTS</div>
+        <div class="cases">
+          <div class="case"><div class="case-num">01</div><div class="case-body"><h4>COLD STORAGE — NASIK, MAHARASHTRA</h4><p>A 5,000 MT potato cold storage replaced 15-year-old compressors with inverter-driven units and sealed all insulation gaps. Annual electricity bill dropped from ₹48 lakh to ₹31 lakh — saving ₹17 lakh per year.</p></div><div class="case-badge">₹17L SAVED/YR</div></div>
+          <div class="case"><div class="case-num">02</div><div class="case-body"><h4>SUPERMARKET CHAIN — MUMBAI (12 STORES)</h4><p>Installed door strips on open display cases and upgraded to LED lighting inside refrigerators. Energy consumption fell 28% across all 12 stores — saving ₹2.4 crore annually.</p></div><div class="case-badge">28% LESS ENERGY</div></div>
+          <div class="case"><div class="case-num">03</div><div class="case-body"><h4>PHARMA WAREHOUSE — PUNE</h4><p>IoT temperature sensors and automated defrost cycles eliminated temperature excursions entirely. Energy saved by 22%. Full payback achieved in just 14 months.</p></div><div class="case-badge">22% ENERGY ↓</div></div>
+          <div class="case"><div class="case-num">04</div><div class="case-body"><h4>FISHING COOPERATIVE — KERALA (40 VEHICLES)</h4><p>Improved insulation on 40 refrigerated transport vehicles and trained drivers on best practices. Spoilage dropped from 12% to 3%. Fuel costs fell 18% per trip.</p></div><div class="case-badge">SPOILAGE ↓ 75%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sbg">
+    <div class="sec" id="process">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>AUDIT PROTOCOL</div>
+        <h2 class="stit">How An <span>Energy Audit Works</span></h2>
+        <p class="sdesc">A 5-phase systematic approach used by certified BEE energy auditors to identify and eliminate waste across cold chain infrastructure.</p>
+      </div>
+      <div class="plist reveal d1">
+        <div class="pitem"><div class="pncol"><div class="pnum">01</div></div><div class="pbody"><h3>PRE-AUDIT DATA COLLECTION</h3><p>Gather 12 months of electricity bills, equipment maintenance logs, temperature records, and operating schedules. Calculate baseline Energy Use Intensity (kWh/m²/year). Reveals seasonal patterns, unusual spikes, and cost trends before you enter the facility.</p></div></div>
+        <div class="pitem"><div class="pncol"><div class="pnum">02</div></div><div class="pbody"><h3>WALKTHROUGH SITE INSPECTION</h3><p>Physical inspection of all compressors, condensers, evaporators, insulation panels, door seals, and lighting. Thermal imaging cameras expose invisible heat infiltration. Measure actual temperatures vs. set-points at multiple locations.</p></div></div>
+        <div class="pitem"><div class="pncol"><div class="pnum">03</div></div><div class="pbody"><h3>DETAILED ENERGY ANALYSIS</h3><p>Calculate Coefficient of Performance (COP) for each refrigeration system. Benchmark against BEE (Bureau of Energy Efficiency) standards. Identify the top energy wasters and quantify the loss in ₹ per month — giving managers a clear financial picture.</p></div></div>
+        <div class="pitem"><div class="pncol"><div class="pnum">04</div></div><div class="pbody"><h3>RECOMMENDATIONS REPORT</h3><p>Prioritized action plan with cost of implementation, projected annual savings in ₹ and kWh, simple payback period, and carbon reduction in kg CO₂ for each fix. Ranked from free quick wins to major capital upgrades.</p></div></div>
+        <div class="pitem"><div class="pncol"><div class="pnum">05</div></div><div class="pbody"><h3>MONITORING & VERIFICATION</h3><p>Install IoT sensors for continuous real-time monitoring. Track energy consumption weekly. Compare actual savings against projections. Generate monthly reports. Schedule annual follow-up audits to maintain efficiency gains.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec" id="quiz">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>KNOWLEDGE CHALLENGE</div>
+        <h2 class="stit">Cold Chain <span>Quiz Game</span></h2>
+        <p class="sdesc">Test your knowledge — 8 questions across cold chain fundamentals, Indian statistics, and energy auditing. Can you score 8/8?</p>
+      </div>
+      <div class="quiz-wrap reveal d1">
+        <div class="quiz-head">
+          <h3>⚡ COLD CHAIN CHALLENGE</h3>
+          <div class="qscore-box">
+            <span class="qscore" id="qscore-disp">0/0</span>
+            <div class="qprog-bar"><div class="qprog-fill" id="qprog"></div></div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div id="quiz-q-area">
+            <div class="q-num" id="q-num">QUESTION 1 OF 8</div>
+            <div class="q-text" id="q-text">Loading...</div>
+            <div class="q-opts" id="q-opts"></div>
+            <div class="q-feedback" id="q-feedback"></div>
+            <button class="qnext-btn" id="qnext-btn" onclick="nextQuestion()">NEXT →</button>
+          </div>
+          <div class="quiz-result" id="quiz-result">
+            <div class="qr-score" id="qr-score">0/8</div>
+            <div class="qr-msg" id="qr-msg"></div>
+            <button class="qrestart" onclick="startQuiz()">↺ PLAY AGAIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sbg">
+    <div class="sec" id="calc">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>AUDIT ENGINE v3.0</div>
+        <h2 class="stit">Facility Energy <span>Audit Calculator</span></h2>
+        <p class="sdesc">Enter facility parameters for instant energy estimates, monthly cost projections, CO₂ output, and a personalized optimization plan.</p>
+      </div>
+      <div class="cwrap reveal d1">
+        <div class="chead">
+          <div><h3>FACILITY AUDIT SYSTEM</h3><p>Industry-benchmark model — educational use</p></div>
+          <div class="online"><div class="odot"></div>SYSTEM ACTIVE</div>
+        </div>
+        <div class="cbody">
+          <div class="cgrid">
+            <div class="fld"><label>Facility Type</label><select id="facilityType"><option value="coldroom">Cold Room / Walk-in</option><option value="warehouse">Refrigerated Warehouse</option><option value="truck">Refrigerated Truck/Fleet</option><option value="retail">Retail Store Refrigeration</option><option value="freezer">Blast Freezer</option></select></div>
+            <div class="fld"><label>Facility Area (m²)</label><input type="number" id="area" value="200" min="10" max="50000"></div>
+            <div class="fld"><label>Set Temperature (°C)</label><input type="number" id="temperature" value="-18" min="-40" max="15"></div>
+            <div class="fld"><label>Equipment Age</label><select id="equipAge"><option value="new">New (0–5 yrs)</option><option value="mid">Mid (5–10 yrs)</option><option value="old" selected>Old (10+ yrs)</option></select></div>
+            <div class="fld"><label>Insulation Quality</label><select id="insulation"><option value="good">Good</option><option value="fair" selected>Fair</option><option value="poor">Poor</option></select></div>
+            <div class="fld"><label>Operating Hours / Day</label><input type="number" id="hours" value="24" min="1" max="24"></div>
+            <div class="fld"><label>Electricity Rate (₹/kWh)</label><input type="number" id="rate" value="8" min="1" max="30" step="0.5"></div>
+            <div class="fld"><label>Door Opening Frequency</label><select id="doorFreq"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+          </div>
+          <button class="crun" onclick="calculateAudit()">⚡ RUN ENERGY AUDIT</button>
+
+          <div class="results" id="results">
+            <div class="rgrid">
+              <div class="rcard"><span class="rval" id="r-consumption">—</span><div class="rlbl">kWh / Day</div></div>
+              <div class="rcard"><span class="rval" id="r-monthly">—</span><div class="rlbl">Monthly Cost</div></div>
+              <div class="rcard"><span class="rval" id="r-savings">—</span><div class="rlbl">Est. Annual Savings</div></div>
+              <div class="rcard"><span class="rval" id="r-co2">—</span><div class="rlbl">CO₂ kg/Month</div></div>
+            </div>
+            <div class="eff-bar-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <span style="font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--nc);letter-spacing:2px;">EFFICIENCY SCORE</span>
+                <span class="eff-val" id="eff-lbl">—</span>
+              </div>
+              <div class="eff-bar-track"><div class="eff-bar-fill" id="eff-bar"></div></div>
+              <div class="eff-labels"><span>POOR</span><span>FAIR</span><span>GOOD</span><span>EXCELLENT</span></div>
+            </div>
+            <div class="recs">
+              <div class="recs-head">▶ OPTIMIZATION RECOMMENDATIONS</div>
+              <div id="rec-list"></div>
+            </div>
+            <div class="save-row">
+              <span id="save-status" class="ss"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auditor-section">
+    <div class="auditor-wrap" id="asset-auditor">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>ASSET-LEVEL AUDIT SYSTEM</div>
+        <h2 class="stit">Refrigeration Asset <span>Energy Auditor</span></h2>
+        <p class="sdesc">Log individual cold-chain assets, compute COP and heat loads using Q = m×Cp×ΔT, track efficiency ratios, and generate actionable optimization tips.</p>
+      </div>
+
+      <div class="reveal d1">
+        <div class="atabs" id="atabs">
+          <button class="atab active" onclick="switchATab('overview')">📊 Overview</button>
+          <button class="atab" onclick="switchATab('add-asset')">➕ Add Asset</button>
+          <button class="atab" onclick="switchATab('audit-table')">📋 Audit Table</button>
+          <button class="atab" onclick="switchATab('analytics')">📈 Analytics</button>
+        </div>
+
+        <div id="atab-overview" class="atab-panel active" style="padding-top:1.5rem;">
+          <div class="stats-grid" id="overview-stats"></div>
+          <div class="two-col">
+            <div class="asection">
+              <div class="asection-header"><span class="asection-title">Energy by Category</span></div>
+              <div class="bar-chart" id="category-chart"></div>
+            </div>
+            <div class="asection">
+              <div class="asection-header"><span class="asection-title">Efficiency Tips</span></div>
+              <div id="tips-container"><div class="empty"><div class="empty-icon">💡</div>Add assets to generate tips</div></div>
+            </div>
+          </div>
+          <div class="asection">
+            <div class="asection-header"><span class="asection-title">Accumulative Totals — Food & Agriculture</span></div>
+            <div class="stats-grid" id="accum-totals"></div>
+          </div>
+        </div>
+
+        <div id="atab-add-asset" class="atab-panel" style="padding-top:1.5rem;">
+          <div class="asection">
+            <div class="asection-header"><span class="asection-title">Refrigeration Asset — Energy Input</span></div>
+            <div class="formula">
+              Q = <span>mass × Cp × ΔT</span> &nbsp;|&nbsp;
+              COP = <span>Q_cold / W_input</span> &nbsp;|&nbsp;
+              EffRatio = <span>Energy / ₹Value</span>
+            </div>
+            <div class="aform-grid">
+              <div class="aform-group"><label>Asset Name</label><input type="text" id="a-name" placeholder="e.g. Cold Room A"></div>
+              <div class="aform-group"><label>Category</label>
+                <select id="a-category">
+                  <option value="Cold Room">Cold Room</option>
+                  <option value="Blast Freezer">Blast Freezer</option>
+                  <option value="Reefer Truck">Reefer Truck</option>
+                  <option value="Retail Display">Retail Display</option>
+                  <option value="Pharma Storage">Pharma Storage</option>
+                  <option value="Processing Unit">Processing Unit</option>
+                </select>
+              </div>
+              <div class="aform-group"><label>Product Mass (kg)</label><input type="number" id="a-mass" placeholder="e.g. 5000" min="0"></div>
+              <div class="aform-group"><label>Specific Heat Cp (kJ/kg·K)</label><input type="number" id="a-cp" placeholder="e.g. 3.9" step="0.1" min="0"></div>
+              <div class="aform-group"><label>ΔT — Temp Difference (°C)</label><input type="number" id="a-dt" placeholder="e.g. 20" min="0"></div>
+              <div class="aform-group"><label>COP (Coefficient of Performance)</label><input type="number" id="a-cop" placeholder="e.g. 2.5" step="0.1" min="0.1"></div>
+              <div class="aform-group"><label>Operating Hours / Day</label><input type="number" id="a-hours" placeholder="e.g. 20" min="1" max="24"></div>
+              <div class="aform-group"><label>Electricity Rate (₹/kWh)</label><input type="number" id="a-rate" placeholder="e.g. 8" step="0.5" min="1"></div>
+              <div class="aform-group"><label>Product Value (₹/day)</label><input type="number" id="a-pvalue" placeholder="e.g. 50000" min="0"></div>
+            </div>
+            <button class="abtn abtn-primary" onclick="addAsset()" style="margin-top:1rem;">➕ ADD ASSET</button>
+            <div id="asset-msg" style="margin-top:0.75rem;font-size:.85rem;color:var(--good);display:none;"></div>
+          </div>
+        </div>
+
+        <div id="atab-audit-table" class="atab-panel" style="padding-top:1.5rem;">
+          <div class="asection">
+            <div class="asection-header">
+              <span class="asection-title">Asset Audit Log</span>
+              <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+                <select id="filter-cat" onchange="renderTable()" style="background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r);padding:.5rem .8rem;color:var(--text);font-size:.82rem;outline:none;">
+                  <option value="">All Categories</option>
+                  <option>Cold Room</option><option>Blast Freezer</option><option>Reefer Truck</option>
+                  <option>Retail Display</option><option>Pharma Storage</option><option>Processing Unit</option>
+                </select>
+                <button class="abtn abtn-outline" onclick="exportCSV()" style="font-size:.72rem;padding:.5rem 1rem;">⬇ EXPORT CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th onclick="sortTable('name')">Asset <span class="sort-arrow">↕</span></th>
+                    <th onclick="sortTable('category')">Category <span class="sort-arrow">↕</span></th>
+                    <th onclick="sortTable('heatLoad')" class="energy-col">Heat Load (kJ) <span class="sort-arrow">↕</span></th>
+                    <th onclick="sortTable('cop')" class="cop-col">COP <span class="sort-arrow">↕</span></th>
+                    <th onclick="sortTable('energyDay')" class="energy-col">kWh/Day <span class="sort-arrow">↕</span></th>
+                    <th onclick="sortTable('costDay')" class="cost-col">₹/Day <span class="sort-arrow">↕</span></th>
+                    <th onclick="sortTable('effRatio')" class="eff-col">Eff Ratio <span class="sort-arrow">↕</span></th>
+                    <th>Rating</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <tr><td colspan="9"><div class="empty"><div class="empty-icon">📋</div>No assets yet. Add one above.</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="atab-analytics" class="atab-panel" style="padding-top:1.5rem;">
+          <div class="two-col">
+            <div class="asection">
+              <div class="asection-header"><span class="asection-title">Monthly Cost Trend</span></div>
+              <div id="monthly-chart"><div class="empty">No data</div></div>
+            </div>
+            <div class="asection">
+              <div class="asection-header"><span class="asection-title">COP by Asset</span></div>
+              <div id="cop-chart"><div class="empty">No data</div></div>
+            </div>
+          </div>
+          <div class="asection">
+            <div class="asection-header"><span class="asection-title">Scenario Simulator</span></div>
+            <div class="aform-grid" style="margin-bottom:1rem;">
+              <div class="aform-group">
+                <label>Electricity Price Change (%)</label>
+                <input type="range" id="sim-price" min="-30" max="50" value="0" oninput="runSim()">
+                <div style="text-align:center;font-family:var(--mono);font-size:.75rem;color:var(--nc);" id="sim-price-val">+0%</div>
+              </div>
+              <div class="aform-group">
+                <label>Operating Hours Reduction (%)</label>
+                <input type="range" id="sim-hours" min="0" max="50" value="0" oninput="runSim()">
+                <div style="text-align:center;font-family:var(--mono);font-size:.75rem;color:var(--nc);" id="sim-hours-val">0%</div>
+              </div>
+            </div>
+            <div class="sim-result" id="sim-result">
+              <div style="color:var(--dim);font-size:.82rem;">Add assets and adjust sliders to see projected cost changes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec" id="impact">
+      <div class="reveal">
+        <div class="slbl"><div class="sln"></div>GLOBAL IMPACT</div>
+        <h2 class="stit">Why Cold Chain <span>Auditing Matters</span></h2>
+      </div>
+      <div class="igrid reveal d1">
+        <div class="icard2"><span class="iv">₹1.5Cr</span><p>Average annual savings per cold storage facility that implements a full energy audit program</p></div>
+        <div class="icard2"><span class="iv">30%</span><p>Average reduction in electricity consumption achievable with standard audit recommendations</p></div>
+        <div class="icard2"><span class="iv">2.4T</span><p>CO₂ saved per facility per year on average, equivalent to planting 100+ trees annually</p></div>
+        <div class="icard2"><span class="iv">18mo</span><p>Typical payback period for audit-recommended investments in insulation and controls</p></div>
+        <div class="icard2"><span class="iv">40%</span><p>Of all food produced in the world is lost or wasted — cold chain improvements are the single biggest lever</p></div>
+        <div class="icard2"><span class="iv">Zero</span><p>Temperature excursions at facilities that deploy continuous IoT monitoring post-audit</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--nc);margin-bottom:0.5rem;">❄ COLD VAULT — Cold Chain Energy Auditor</div>
+    <div>India's food cold chain crisis: ₹92,000 crore lost annually. Energy auditing is the solution.</div>
+    <div style="margin-top:0.5rem;font-size:0.65rem;opacity:0.5;">Educational platform · All calculations are estimates · Based on industry benchmarks</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
