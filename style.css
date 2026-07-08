@@ -354,3 +354,40 @@ th.sorted .sort-arrow{opacity:1;color:var(--nc);}
   .hero h1{font-size:2rem;}
   .case{grid-template-columns:auto 1fr;}.case-badge{display:none;}
 }
+.footer{
+    background:#0b0f19;
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.1);
+}
+
+.footer h3{
+    color:#00d4ff;
+    margin-bottom:10px;
+}
+
+.footer p{
+    color:#b8c2cc;
+    margin:8px 0;
+}
+
+.footer-links{
+    margin:20px 0;
+}
+
+.footer-links a{
+    color:#00d4ff;
+    text-decoration:none;
+    margin:0 15px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#fff;
+}
+
+.copyright{
+    margin-top:20px;
+    font-size:.9rem;
+    color:#8b949e;
+}
