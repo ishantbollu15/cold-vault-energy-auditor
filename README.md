@@ -20,10 +20,6 @@ A web-based energy auditing platform for cold chain facilities.
 - Canvas API
 - Local Storage
 
-## Screenshots
-
-(Add screenshots here)
-
 ## Live Demo
 
 https://ishantbollu15.github.io/cold-vault-energy-auditor/
